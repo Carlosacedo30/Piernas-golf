@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piernas fuertes para el golf</title>
+<meta name="claude:search" content="Guía con dibujos animados de cada ejercicio y pautas de electroestimulación para montar un gimnasio en casa económico y entrenar las piernas cuidando las rodillas, pensada para golfistas. Incluye lista de material con precios orientativos en euros y total, una rutina de 12 semanas en tres fases, un plan semanal compatible con dos días de golf y consejos de seguridad. Se usa como una tarjeta de golf: cada sesión hecha marca un hoyo.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5d3a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piernas golf">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un entrenador cercano y claro, frases cortas, letra grande para leer en el móvil
+   IDEA: la tarjeta de un campo de golf; cada sesión de entrenamiento es un hoyo
+   PICTURE: tarjeta de 24 hoyos que se marcan al entrenar, con bandera y fase actual
+   COLOUR and TYPE: verde calle dominante, arena de apoyo, rojo bandera de acento; Barlow Condensed + Inter
+   LAYOUT: banda verde arriba con la tarjeta, debajo pestañas: Material, Rutina, Semana, Seguridad */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0f1a14);--ink:light-dark(#14231b,#eef2ec);--soft:light-dark(#55665c,#a9b8ae);
+--green:light-dark(#1f5d3a,#163f29);--green2:light-dark(#2f7a4f,#2c6b46);--sand:light-dark(#efe5c6,#2a2a1f);
+--card:light-dark(#ffffff,#16231c);--line:light-dark(#e1ddcc,#2a3a30);--red:#d9412b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,7vw,52px)}h2{font-size:32px;margin-bottom:12px}h3{font-size:22px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+.top{background:var(--green);color:#fff;padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top))}
+.top p{color:#d8eadc;margin:8px 0 18px;max-width:60ch}
+.card{background:#fff;color:#14231b;border-radius:16px;padding:16px;box-shadow:0 10px 30px #0003}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card b{font-family:"Barlow Condensed";font-size:26px}
+.holes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.hole{aspect-ratio:1;border:2px solid #cfd8cf;border-radius:50%;background:#f4f7f2;font:600 15px Inter;color:#55665c;cursor:pointer;display:grid;place-items:center;padding:0}
+.hole.on{background:var(--green2);border-color:var(--green2);color:#fff}
+.hole.on::after{content:"";position:absolute}
+.hole:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ph{font-size:14px;color:#55665c;display:flex;gap:6px;margin-top:6px}.ph span{flex:1;text-align:center;border-top:4px solid #cfd8cf;padding-top:4px}
+.ph span.cur{border-color:var(--red);color:#14231b;font-weight:600}
+.btn{font:600 16px Inter;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:#55665c;border:1px solid #cfd8cf}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px max(3vw,6px)}
+@media(max-width:420px){nav button{font-size:14px}}
+nav button{font:600 15px Inter;min-height:48px;padding:0 4px;line-height:1.1;border-radius:999px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+nav button.on{background:var(--green);color:#fff}
+nav button.knee:not(.on){color:var(--red);border:2px solid var(--red)}
+section{display:none}section.on{display:block}
+.lead{color:var(--soft);margin:0 0 16px;max-width:65ch}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.item input{width:24px;height:24px;margin-top:3px;accent-color:var(--green2);flex:none}
+.item .t{flex:1}.item .t small{display:block;color:var(--soft);font-size:14px}
+.price{font-weight:600;white-space:nowrap;text-align:right}
+.total{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--sand);border-radius:12px;padding:14px 16px;margin:14px 0 26px;font-weight:600}
+.total big{font-family:"Barlow Condensed";font-size:30px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs2 button{font:600 15px Inter;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs2 button.on{background:var(--green);border-color:var(--green);color:#fff}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.ex .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ex .dose{font-weight:600;color:var(--green2);white-space:nowrap}
+.ex p{margin:6px 0 0}.ex .tip{font-size:15px;color:var(--soft)}
+.ex{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start}
+.anim{width:170px;height:170px;background:#fffdf6;border:2px solid #e3d6ad;border-radius:12px;display:block}
+.anim line,.anim polyline{stroke-linecap:round;stroke-linejoin:round}
+.vid{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-weight:600;font-size:15px;color:var(--red);text-decoration:none}
+.ico{width:60px;height:60px;flex:none;background:#fffdf6;border:2px solid #e3d6ad;border-radius:10px}
+@media(max-width:600px){.ex{grid-template-columns:minmax(0,1fr);gap:10px}.anim{width:100%;height:auto;aspect-ratio:1;max-width:260px;margin:0 auto}}
+.tag{display:inline-block;font-size:13px;background:var(--sand);border-radius:6px;padding:1px 8px;margin-right:4px}
+.note{border-left:4px solid var(--red);background:var(--card);padding:12px 14px;border-radius:0 12px 12px 0;margin:14px 0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:14px}
+.day b{display:block;font-family:"Barlow Condensed";font-size:20px}
+.day.g{background:var(--green2);color:#fff;border-color:var(--green2)}.day.f{background:var(--red);color:#fff;border-color:var(--red)}
+ul{padding-left:20px}li{margin-bottom:6px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:12px 0}
+.pics figure{margin:0;background:#fffdf6;border:2px solid #e3d6ad;border-radius:12px;padding:10px;color:#14231b}
+.pics svg{width:100%;height:auto;display:block}.pics figcaption{font-size:15px;margin-top:6px}
+.src{font-size:14px;color:var(--soft)}.src a{color:inherit}
+footer{font-size:14px;color:var(--soft);padding:24px max(5vw,16px) 40px;text-align:center}
+@media(max-width:600px){.holes{grid-template-columns:repeat(6,minmax(0,1fr))}.day{font-size:12px}.day b{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.hole{transition:background .2s,transform .2s}.hole.on{transform:scale(1.06)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><line x1="14" y1="4" x2="14" y2="40" stroke="#fff" stroke-width="3"/><path d="M15 5 L36 12 L15 19 Z" fill="#d9412b"/><ellipse cx="14" cy="40" rx="10" ry="3" fill="#ffffff55"/></svg>
+  <h1>Piernas fuertes para el golf</h1>
+  <p>Gimnasio en casa por unos 110–140 € y 12 semanas de ejercicios suaves con las rodillas. Cada sesión que hagas marca un hoyo de tu tarjeta.</p>
+  <div class="card">
+    <div class="row"><b id="count">0 de 24 hoyos</b><span id="phase" style="font-weight:600"></span></div>
+    <div class="holes" id="holes"></div>
+    <div class="ph"><span id="p1">Fase 1 · Base</span><span id="p2">Fase 2 · Fuerza</span><span id="p3">Fase 3 · Golf</span></div>
+    <div class="row" style="margin:12px 0 0"><button class="btn" id="mark">Marcar sesión de hoy</button><button class="btn ghost" id="undo">Deshacer</button></div>
+  </div>
+</div></header>
+
+<nav><div class="wrap" id="nav">
+  <button data-s="material" class="on">Material</button><button data-s="rutina">Rutina</button><button data-s="semana">Mi semana</button><button data-s="electro">Electro</button><button data-s="seguridad" class="knee">Mi rodilla</button>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<section id="material" class="on">
+  <h2>Qué comprar</h2>
+  <p class="lead">Marca lo que ya tienes y el total se ajusta solo. Precios orientativos en España (diciembre 2026); cambian con las ofertas.</p>
+  <h3 style="margin:8px 0">Imprescindible</h3>
+  <div id="must"></div>
+  <div class="total"><span>Te falta por comprar</span><big id="tot"></big></div>
+  <h3 style="margin:8px 0">Opcional, si te animas más adelante</h3>
+  <div id="opt"></div>
+  <p class="src">Precios consultados en <a href="https://www.decathlon.es/es/p/kit-mancuernas-musculacion-20-kg-de-rosca/_/R-p-7449">Decathlon (mancuernas 20 kg)</a>, <a href="https://www.decathlon.es/es/p/esterilla-fitness-gris-azulado-resistente-plegable-7-mm/381077/c231m9015918">Decathlon (esterilla)</a>, <a href="https://www.vitonica.com/ecommerce/estos-steps-decahtlon-amazon-sprinter-buenos-bonitos-baratos-que-ponerte-forma-casa/amp">Vitónica (steps)</a> y <a href="https://okdiario.com/economia/no-necesario-ir-gimnasio-ponerte-forma-gracias-decathlon-sus-bandas-elasticas-estan-regaladas-10738598">OKdiario (bandas)</a>. Lo marcado como "aprox." es una estimación.</p>
+</section>
+
+<section id="rutina">
+  <h2>La rutina</h2>
+  <p class="lead">2 sesiones por semana de unos 35 minutos. Empieza siempre con el calentamiento. Baja despacio (cuenta 3 segundos) y sube con control. Cada dibujo se mueve para que veas el gesto; el botón rojo abre vídeos de ese ejercicio en YouTube.</p>
+  <p class="note" style="margin-top:0">¿Te duele la parte interior de la rodilla? Lee primero la pestaña <a href="#seguridad" style="color:var(--red);font-weight:600">Mi rodilla</a>.</p>
+  <div class="tabs2" id="fases"></div>
+  <div id="exs"></div>
+  <div class="note"><b>Cuándo subir de nivel:</b> si las dos últimas repeticiones te resultan fáciles dos sesiones seguidas, añade 1 kg por mancuerna o pasa a una banda más dura. Si la rodilla protesta, vuelve al nivel anterior.</div>
+</section>
+
+<section id="semana">
+  <h2>Cómo encajarlo con el golf</h2>
+  <p class="lead">Ejemplo si juegas miércoles y sábado. Si juegas otros días, mueve la fuerza para que quede al menos un día de margen antes de jugar.</p>
+  <div class="week" id="week"></div>
+  <ul>
+    <li><b>Fuerza (rojo):</b> lunes y jueves. Nunca el día antes de jugar.</li>
+    <li><b>Electroestimulador:</b> martes y viernes, después de la elíptica (mira la pestaña Electro).</li>
+    <li><b>Golf (verde):</b> antes de salir al tee, haz 5 minutos del calentamiento de la rutina. Mejora el swing y protege las rodillas.</li>
+    <li><b>Elíptica (martes y viernes):</b> 20–30 minutos a ritmo suave, que puedas hablar. Empieza con 15 minutos y sube 5 cada semana. Las rodillas agradecen moverse sin golpes.</li>
+    <li><b>Tras el golf:</b> 5 minutos de estiramientos suaves de cuádriceps, isquios y cadera.</li>
+    <li>Si un día te notas muy cargado después del golf, cambia la sesión por solo calentamiento y core.</li>
+  </ul>
+</section>
+
+<section id="electro">
+  <h2>Tu electroestimulador Boston Tech</h2>
+  <p class="lead">Un buen complemento a los ejercicios, no un sustituto. Sirve para despertar el cuádriceps (sobre todo la parte interna del muslo) y el glúteo, y en modo TENS para aliviar el dolor. Pregunta a tu fisio antes de usarlo en la rodilla.</p>
+  <div class="note"><b>Regla de oro:</b> nunca pongas los electrodos encima del punto que te duele en la parte interna de la rodilla, ni sobre la rótula. Siempre sobre el músculo, por encima.</div>
+  <div class="pics">
+   <figure><svg viewBox="0 0 220 240" role="img" aria-label="Pierna derecha vista de frente con dos electrodos en el muslo">
+    <path d="M60 8 H150 C150 60 140 120 132 150 L130 236 H92 L88 150 C72 110 60 60 60 8 Z" fill="#f2d3b3" stroke="#a0742c" stroke-width="2"/>
+    <circle cx="110" cy="160" r="15" fill="#e8c39e" stroke="#a0742c" stroke-width="2"/>
+    <rect x="106" y="40" width="32" height="40" rx="5" fill="#1f5d9e"/><text x="122" y="65" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">1</text>
+    <rect x="70" y="104" width="30" height="34" rx="5" fill="#1f5d9e"/><text x="85" y="127" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">2</text>
+    <circle cx="86" cy="186" r="11" fill="#e0301e" opacity=".85"/><line x1="78" y1="178" x2="94" y2="194" stroke="#fff" stroke-width="3"/><line x1="94" y1="178" x2="78" y2="194" stroke="#fff" stroke-width="3"/>
+    <text x="4" y="196" font-size="13" fill="#e0301e" font-weight="700">No aquí</text>
+    <text x="4" y="122" font-size="12" fill="#14231b">Interior</text><text x="160" y="122" font-size="12" fill="#14231b">Exterior</text>
+   </svg><figcaption><b>Cuádriceps.</b> 1: en la parte alta y central del muslo. 2: en el bulto de la parte interna del muslo, unos 4 dedos por encima de la rodilla.</figcaption></figure>
+   <figure><svg viewBox="0 0 220 240" role="img" aria-label="Glúteos vistos por detrás con dos electrodos en el lateral">
+    <path d="M30 30 C30 10 190 10 190 30 L196 150 C196 200 120 210 110 170 C100 210 24 200 24 150 Z" fill="#f2d3b3" stroke="#a0742c" stroke-width="2"/>
+    <line x1="110" y1="60" x2="110" y2="170" stroke="#a0742c" stroke-width="2"/>
+    <rect x="152" y="40" width="32" height="30" rx="5" fill="#1f5d9e"/><text x="168" y="61" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">1</text>
+    <rect x="150" y="90" width="34" height="34" rx="5" fill="#1f5d9e"/><text x="167" y="113" fill="#fff" font-size="16" text-anchor="middle" font-weight="700">2</text>
+   </svg><figcaption><b>Glúteo medio.</b> 1: justo debajo del hueso de la cadera, en el lateral. 2: un palmo más abajo, en la parte alta y externa del glúteo.</figcaption></figure>
+  </div>
+  <h3 style="margin:16px 0 8px">Tu modelo: Boston Tech ME89</h3>
+  <p>Tiene 24 programas y 2 canales (CH1 y CH2), cada uno con su propia rueda de intensidad. <b>P1 a P12 son TENS</b> (para el dolor) y <b>P13 a P24 son EMS</b> (para el músculo). El programa se cambia con el botón <b>MODO</b>.</p>
+  <div class="pics">
+   <div class="item" style="display:block"><b style="color:var(--green2)">Para fortalecer el muslo: P21 y luego P22</b><br>Son programas de "Entrenamiento muscular" que el manual recomienda para muslo y muslo interno.<br><b>P21:</b> contrae 5 s y descansa 2 s. Úsalo las 2 primeras semanas.<br><b>P22:</b> contrae 10 s y descansa 3 s. Pasa a este cuando el P21 te resulte fácil.<br>Si el fisio prefiere algo más suave, el manual también sugiere el <b>P17</b> ("Atrofia por desuso").</div>
+   <div class="item" style="display:block"><b style="color:var(--red)">Para el dolor de rodilla: P4</b><br>"TENS de frecuencia mixta", que el manual indica para dolor de rodilla.<br>Para ese dolor, el manual sugiere los programas <b>P2, P3, P4 y P5</b>: si el P4 no te alivia, prueba el P5.<br>Pon el CH1 y el CH2 alrededor de la zona que duele (por encima y por debajo), nunca encima.<br>Intensidad: hormigueo agradable, sin que el músculo salte.</div>
+  </div>
+  <h3 style="margin:16px 0 8px">Paso a paso</h3>
+  <ol>
+    <li>Limpia la piel con agua y jabón y sécala bien.</li>
+    <li>Con el aparato <b>apagado</b>, conecta los cables y pega los electrodos.</li>
+    <li>Enciéndelo girando la rueda de intensidad de uno de los canales.</li>
+    <li>Pulsa <b>MODO</b> hasta que salga el programa que quieres (P21, P22 o P4).</li>
+    <li>Sube <b>cada canal por separado</b> y poco a poco. En los programas de músculo, hasta que el muslo se contraiga con fuerza pero sin dolor. En los de dolor, hasta notar un hormigueo agradable.</li>
+    <li>Mientras el aparato contrae el muslo, aprieta tú también. Siéntate con la pierna estirada y una toalla enrollada bajo la rodilla, y empuja la rodilla contra la toalla.</li>
+    <li>Al terminar, <b>apágalo antes</b> de quitar los electrodos. Despégalos tirando del borde, nunca del cable, y guárdalos en su plástico.</li>
+  </ol>
+  <p><b>Cuándo y cuánto:</b> las páginas del manual que me enviaste no dicen cuánto debe durar cada sesión. Como pauta general, haz unos 20 minutos de programa de músculo 2 o 3 días por semana, en días sin golf (por ejemplo martes y viernes después de la elíptica), y nunca antes de jugar. El programa de dolor puedes usarlo cuando lo necesites, por ejemplo después del golf. Pregúntale a tu fisio cuánto tiempo te conviene.</p>
+  <p><b>Glúteo:</b> el manual sugiere P15, P16, P18 y P20 a P24. Puedes usar el mismo P21 o P22 con el CH1 en un glúteo y el CH2 en el otro.</p>
+  <p class="src">Datos tomados de las páginas del manual del ME89 que enviaste (programas, colocación y advertencias). Los electrodos son de uso personal: cámbialos cuando dejen de pegar bien.</p>
+  <h3 style="margin:16px 0 8px">No lo uses si</h3>
+  <ul>
+    <li>Llevas marcapasos, desfibrilador u otro aparato electrónico implantado.</li>
+    <li>Tienes problemas de corazón o arritmias, epilepsia, o has tenido una trombosis en la pierna.</li>
+    <li>La piel de la zona tiene heridas, irritación, varices marcadas o has perdido sensibilidad.</li>
+    <li>Hay una prótesis o placa metálica justo debajo de la zona, sin permiso de tu médico.</li>
+  </ul>
+  <p>Nunca en el pecho, cuello o cabeza, ni mientras conduces o duermes. Apágalo antes de poner o quitar los electrodos. Si notas dolor, quemazón o la piel se enrojece mucho, para.</p>
+</section>
+
+<section id="seguridad">
+  <h2>Seguridad, lo primero</h2>
+  <div class="note"><b>Antes de empezar, consulta a tu médico o a un fisioterapeuta.</b> El dolor de rodilla puede tener muchas causas (desgaste, menisco, tendón…) y un buen diagnóstico decide qué ejercicios te convienen. Enséñales esta rutina.</div>
+  <h3 style="margin:16px 0 8px">Tu rodilla: dolor en el lado interior</h3>
+  <p>Ese dolor suele venir de los tendones y del ligamento que se sujetan en la cara interna de la rodilla. Se irritan sobre todo cuando la rodilla <b>se va hacia dentro</b> al agacharte, subir escalones o girar. Por eso esta rutina se centra en:</p>
+  <ul>
+    <li><b>Glúteo y cadera</b> (almeja, pasos con banda): sujetan la rodilla para que no se meta hacia dentro.</li>
+    <li><b>Cuádriceps sin doblar mucho</b> (pierna recta, sentadilla en pared corta): da fuerza sin apretar la zona.</li>
+    <li><b>Doblar solo hasta donde no moleste</b>: nada de sentadillas profundas por ahora.</li>
+  </ul>
+  <p><b>En el día a día:</b> al dormir de lado, pon un cojín entre las rodillas; evita cruzar las piernas mucho rato. En el golf, deja que el pie de atrás gire en el swing y, si molesta al andar el campo, usa buggy algunos hoyos.</p>
+  <p><b>Para enseguida y consulta</b> si el dolor interno aumenta día a día, aparece hinchazón en esa zona, la rodilla se te va o falla, o te duele al tocar con dolor intenso. Tu fisio puede ajustar ejercicios y valorar otras ayudas.</p>
+  <h3 style="margin:16px 0 8px">La regla del semáforo del dolor</h3>
+  <ul>
+    <li><b>Verde (0–3 de 10):</b> molestia leve que no aumenta. Puedes seguir.</li>
+    <li><b>Ámbar (4–5):</b> reduce peso, recorrido o repeticiones ese día.</li>
+    <li><b>Rojo (más de 5) o dolor que sigue peor al día siguiente:</b> para ese ejercicio y consúltalo.</li>
+  </ul>
+  <h3 style="margin:16px 0 8px">Ve al médico sin esperar si notas</h3>
+  <ul>
+    <li>Rodilla hinchada, caliente o enrojecida.</li>
+    <li>Sensación de que la rodilla "se va" o se bloquea.</li>
+    <li>Dolor que te despierta por la noche o que aparece tras un golpe o torcedura.</li>
+  </ul>
+  <h3 style="margin:16px 0 8px">Técnica que cuida la rodilla</h3>
+  <ul>
+    <li>La rodilla apunta en la misma dirección que los dedos del pie; que no se vaya hacia dentro.</li>
+    <li>Peso repartido en todo el pie, sobre todo en el talón.</li>
+    <li>Recorrido sin dolor: mejor sentadilla corta bien hecha que profunda con molestias.</li>
+    <li>Entrena con zapatillas y sobre superficie que no resbale.</li>
+    <li><b>En la elíptica:</b> resistencia baja o media, espalda recta, pies enteros apoyados en los pedales y sin bloquear las rodillas. Si molesta, baja la resistencia antes que la velocidad.</li>
+    <li>Respira: suelta el aire al hacer el esfuerzo. No aguantes la respiración.</li>
+  </ul>
+</section>
+
+</div></main>
+<footer>Guía general de ejercicio, no sustituye la valoración de un profesional sanitario.</footer>
+
+<script>
+{
+const KEY='golf-piernas-v1';
+let st={done:0,have:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const G='#1f7a45',R='#e0301e',D='#111111',S='#a0742c';
+
+/* Dibujos del material (SVG 56x56) */
+const ICO={
+ elip:`<rect x="8" y="44" width="40" height="5" rx="2" fill="${D}"/><line x1="40" y1="44" x2="36" y2="10" stroke="${D}" stroke-width="3"/><ellipse cx="22" cy="40" rx="12" ry="4" fill="none" stroke="${G}" stroke-width="3"/><line x1="36" y1="10" x2="28" y2="14" stroke="${R}" stroke-width="3"/>`,
+ esterilla:`<rect x="6" y="30" width="34" height="8" rx="2" fill="${G}"/><circle cx="44" cy="30" r="8" fill="${G}"/><circle cx="44" cy="30" r="4" fill="#2f7a4f"/>`,
+ mancuernas:`<g fill="${D}"><rect x="8" y="20" width="6" height="16" rx="2"/><rect x="42" y="20" width="6" height="16" rx="2"/><rect x="14" y="23" width="4" height="10" rx="1"/><rect x="38" y="23" width="4" height="10" rx="1"/></g><rect x="18" y="26" width="20" height="4" fill="#888"/>`,
+ mini:`<ellipse cx="28" cy="28" rx="18" ry="11" fill="none" stroke="${R}" stroke-width="5"/>`,
+ larga:`<path d="M12 18 C 20 46, 36 46, 44 18" fill="none" stroke="${G}" stroke-width="3"/><rect x="6" y="10" width="12" height="6" rx="3" fill="${D}"/><rect x="38" y="10" width="12" height="6" rx="3" fill="${D}"/>`,
+ step:`<path d="M8 40 L14 28 H42 L48 40 Z" fill="${D}"/><rect x="14" y="26" width="28" height="3" fill="${R}"/>`,
+ silla:`<g stroke="${S}" stroke-width="4" fill="none"><line x1="18" y1="8" x2="18" y2="48"/><line x1="18" y1="30" x2="40" y2="30"/><line x1="40" y1="30" x2="40" y2="48"/></g>`,
+ kb:`<circle cx="28" cy="34" r="13" fill="${D}"/><path d="M19 24 C 19 10, 37 10, 37 24" fill="none" stroke="${D}" stroke-width="4"/>`,
+ rodillo:`<rect x="8" y="20" width="40" height="16" rx="8" fill="#2f7a4f"/><ellipse cx="44" cy="28" rx="4" ry="8" fill="${G}"/>`};
+const ico=k=>`<svg class="ico" viewBox="0 0 56 56" aria-hidden="true">${ICO[k]}</svg>`;
+
+const must=[
+ {id:'elip',n:'Elíptica',d:'Ya la tienes. Es el mejor cardio para tus rodillas: mueve las piernas sin golpes.',p:0,txt:'ya la tienes',fixed:1},
+ {id:'esterilla',n:'Esterilla de 7 mm',d:'Para el suelo: puentes, plancha, estiramientos.',p:19.99,txt:'19,99 €'},
+ {id:'mancuernas',n:'Kit de mancuernas de 20 kg (rosca)',d:'Dos barras y discos de 1 y 2 kg. Empiezas con 3–4 kg y vas subiendo. Oferta en Decathlon hasta el 1 de enero (normal 49,99 €).',p:44.99,txt:'44,99 €'},
+ {id:'mini',n:'Set de 3 minibandas de tela',d:'Aros elásticos para encima de las rodillas. Clave para glúteo y cadera.',p:8,txt:'aprox. 5–10 €'},
+ {id:'larga',n:'Banda elástica larga con asas',d:'Para la rotación de golf. Una de resistencia media basta.',p:20,txt:'aprox. 15–25 €'},
+ {id:'step',n:'Step bajo regulable',d:'Escalón de 10–20 cm para subidas. Hay desde 19,99 € (Sprinter) hasta 49,99 € con 4 alturas (Decathlon).',p:20,txt:'19,99–49,99 €'},
+ {id:'silla',n:'Silla firme sin ruedas',d:'La de la cocina sirve. Para sentadillas y apoyo.',p:0,txt:'0 €'}];
+const opt=[
+ {k:'kb',n:'Pesa rusa (kettlebell) de 8 kg',d:'Para la sentadilla con pesa al pecho, más cómoda que la mancuerna.',txt:'aprox. 20–30 €'},
+ {k:'rodillo',n:'Rodillo de espuma',d:'Masaje de muslos y gemelos tras el golf.',txt:'aprox. 10–15 €'}];
+
+const euro=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €';
+function renderMat(){
+ $('must').innerHTML=must.map(m=>`<label class="item"><input type="checkbox" data-id="${m.id}" ${m.fixed||st.have.includes(m.id)?'checked':''} ${m.fixed?'disabled':''}>${ico(m.id)}<span class="t"><b>${m.n}</b> <span class="price">· ${m.txt}</span><small>${m.d}</small></span></label>`).join('');
+ $('opt').innerHTML=opt.map(m=>`<div class="item">${ico(m.k)}<span class="t"><b>${m.n}</b> <span class="price">· ${m.txt}</span><small>${m.d}</small></span></div>`).join('');
+ const t=must.filter(m=>!st.have.includes(m.id)).reduce((a,m)=>a+m.p,0);
+ $('tot').textContent='≈ '+euro(Math.round(t));
+}
+$('must').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
+ st.have=e.target.checked?[...new Set([...st.have,id])]:st.have.filter(x=>x!==id);save();renderMat()});
+
+/* Animaciones: muñeco de palo que pasa de la postura A a la B.
+   Puntos: h cabeza, s hombro, e/w codo y mano, e2/w2 el otro brazo, p cadera, k/a rodilla y tobillo, k2/a2 la otra pierna */
+const P=str=>{const o={};str.trim().split(/\s+/).forEach(t=>{const m=t.match(/^([a-z]2,|[a-z])(-?[\d.]+),(-?[\d.]+)$/);if(m)o[m[1].replace(',','')]=[+m[2],+m[3]]});
+ o.e2=o.e2||o.e;o.w2=o.w2||o.w;o.k2=o.k2||o.k;o.a2=o.a2||o.a;return o};
+const STAND='h50,14 s50,24 e50,38 w50,50 p50,52 k50,71 a50,90';
+const A={
+ elip:{pr:['elip'],a:P('h46,12 s46,22 e54,30 w60,24 e2,50,32 w2,58,28 p46,48 k54,62 a50,78 k2,46,66 a2,38,80'),b:P('h46,12 s46,22 e50,32 w58,28 e2,54,30 w2,60,24 p46,48 k46,66 a38,80 k2,54,62 a2,50,78')},
+ march:{a:P(STAND+' k2,60,60 a2,58,78 e2,44,38 w2,46,48'),b:P(STAND.replace('k50,71 a50,90','k60,60 a58,78')+' k2,50,71 a2,50,90 e2,56,38 w2,56,48')},
+ hip:{a:P('h48,14 s48,24 e40,36 w46,50 p44,52 k48,71 a50,90'),b:P('h52,14 s52,24 e60,36 w54,50 p56,52 k52,71 a50,90')},
+ bridge:{pr:['mat'],a:P('h14,82 s24,84 e32,88 w40,88 p52,86 k64,70 a74,88'),b:P('h14,82 s24,84 e32,88 w40,88 p50,70 k64,64 a74,88')},
+ bridge1:{pr:['mat'],a:P('h14,82 s24,84 e32,88 w40,88 p52,86 k64,70 a74,88 k2,68,78 a2,86,72'),b:P('h14,82 s24,84 e32,88 w40,88 p50,70 k64,64 a74,88 k2,66,62 a2,84,56')},
+ bridgeb:{pr:['mat','bandk'],a:P('h14,82 s24,84 e32,88 w40,88 p52,86 k64,70 a74,88'),b:P('h14,82 s24,84 e32,88 w40,88 p50,70 k64,64 a74,88')},
+ chairs:{pr:['chair'],a:P('h50,14 s50,24 e58,32 w50,32 p50,52 k50,71 a50,90'),b:P('h60,32 s54,40 e62,44 w54,44 p38,64 k56,66 a50,90')},
+ goblet:{pr:['chair','dbc'],a:P('h50,14 s50,24 e56,34 w54,30 p50,52 k50,71 a50,90'),b:P('h60,32 s54,40 e60,48 w58,44 p38,64 k56,66 a50,90')},
+ squat:{pr:['dbc'],a:P('h50,14 s50,24 e56,34 w54,30 p50,52 k50,71 a50,90'),b:P('h60,32 s54,40 e60,48 w58,44 p38,62 k58,66 a50,90')},
+ half:{pr:['chairf'],a:P('h50,14 s50,24 e60,36 w70,44 p50,52 k50,71 a50,90'),b:P('h56,24 s52,32 e62,42 w70,44 p42,58 k54,70 a50,90')},
+ wall:{pr:['wall'],a:P('h32,14 s32,24 e36,38 w38,50 p32,52 k34,71 a36,90'),b:P('h32,28 s32,38 e40,50 w48,58 p32,62 k54,64 a56,90')},
+ lat:{pr:['bandk'],front:1,a:P('h46,14 s46,24 e38,38 w36,50 e2,54,38 w2,56,50 p46,54 k40,71 a38,90 k2,52,71 a2,54,90'),b:P('h54,14 s54,24 e46,38 w44,50 e2,62,38 w2,64,50 p54,54 k46,71 a42,90 k2,62,71 a2,66,90')},
+ calf:{pr:['chairf'],a:P('h50,14 s50,24 e60,36 w70,44 p50,52 k50,71 a50,90'),b:P('h50,8 s50,18 e60,30 w70,44 p50,46 k50,66 a50,84')},
+ calf1:{pr:['chairf'],a:P('h50,14 s50,24 e60,36 w70,44 p50,52 k50,71 a50,90 k2,46,72 a2,38,82'),b:P('h50,8 s50,18 e60,30 w70,44 p50,46 k50,66 a50,84 k2,46,66 a2,38,76')},
+ bird:{pr:['mat'],a:P('h80,46 s70,52 e70,64 w70,78 p40,54 k40,74 a20,78'),b:P('h80,46 s70,52 e70,64 w70,78 e2,82,48 w2,94,44 p40,54 k40,74 a20,78 k2,26,52 a2,10,50')},
+ plank:{pr:['mat'],a:P('h82,62 s74,66 e74,78 w86,80 p44,70 k26,76 a10,84'),b:P('h82,60 s74,64 e74,78 w86,80 p44,68 k26,76 a10,84')},
+ side:{pr:['mat'],a:P('h80,56 s72,60 e72,74 w82,80 e2,70,52 w2,72,44 p44,76 k26,80 a10,84'),b:P('h80,48 s72,52 e72,74 w82,80 e2,70,44 w2,72,34 p44,64 k26,74 a10,84')},
+ tap:{pr:['mat'],a:P('h82,52 s72,56 e72,68 w72,80 p40,62 k26,72 a10,82'),b:P('h82,52 s72,56 e72,68 w72,80 e2,70,64 w2,74,56 p40,62 k26,72 a10,82')},
+ stepup:{pr:['step'],a:P('h40,14 s40,24 e40,38 w40,50 p42,52 k50,62 a62,76 k2,40,71 a2,38,90'),b:P('h58,6 s58,16 e58,30 w58,42 p60,44 k62,62 a62,76 k2,52,62 a2,48,72')},
+ down:{pr:['step'],a:P('h62,6 s62,16 e62,30 w64,42 p62,44 k62,62 a64,76 k2,58,62 a2,58,76'),b:P('h56,16 s56,26 e60,38 w62,48 p56,52 k70,64 a64,76 k2,54,72 a2,50,90')},
+ rdl:{pr:['db'],a:P('h50,14 s50,24 e50,38 w50,52 p50,52 k50,71 a50,90'),b:P('h72,38 s64,42 e64,56 w62,68 p38,50 k46,70 a48,90')},
+ rdl1:{pr:['chairf2'],a:P('h50,14 s50,24 e56,38 w62,48 p50,52 k50,71 a50,90 k2,48,72 a2,48,90'),b:P('h72,40 s64,44 e70,56 w76,58 p40,50 k48,70 a50,90 k2,26,50 a2,12,50')},
+ lunge:{pr:['chairf'],a:P('h50,14 s50,24 e60,36 w70,44 p50,52 k50,71 a50,90'),b:P('h48,28 s48,38 e58,46 w70,48 p46,62 k60,70 a56,90 k2,34,86 a2,22,90')},
+ pallof:{pr:['anchor'],a:P('h44,14 s44,24 e52,30 w50,32 p44,52 k44,71 a44,90'),b:P('h44,14 s44,24 e58,30 w70,32 p44,52 k44,71 a44,90')},
+ chop:{pr:['anchorh'],a:P('h46,14 s46,24 e56,16 w66,8 p46,52 k44,71 a42,90 k2,50,71 a2,54,90'),b:P('h48,16 s48,26 e44,40 w34,52 p46,52 k44,71 a42,90 k2,50,71 a2,54,90')},
+ slr:{pr:['mat'],a:P('h12,82 s22,84 e30,88 w38,88 p50,86 k66,86 a84,86 k2,62,72 a2,72,88'),b:P('h12,82 s22,84 e30,88 w38,88 p50,86 k66,80 a82,72 k2,62,72 a2,72,88')},
+ clam:{pr:['mat'],a:P('h12,76 s22,80 e30,74 w34,70 p50,82 k64,84 a56,88 k2,64,82 a2,56,86'),b:P('h12,76 s22,80 e30,74 w34,70 p50,82 k64,84 a56,88 k2,62,66 a2,56,86')},
+ clamb:{pr:['mat','bandk'],a:P('h12,76 s22,80 e30,74 w34,70 p50,82 k64,84 a56,88 k2,64,82 a2,56,86'),b:P('h12,76 s22,80 e30,74 w34,70 p50,82 k64,84 a56,88 k2,62,68 a2,56,86')},
+ squeeze:{pr:['mat','ball'],a:P('h14,82 s24,84 e32,88 w40,88 p52,86 k64,70 a74,88'),b:P('h14,82 s24,84 e32,88 w40,88 p52,86 k63,71 a74,88')},
+ monster:{pr:['bandk'],a:P('h44,14 s44,24 e40,38 w42,50 p44,54 k38,72 a34,90 k2,52,70 a2,56,90'),b:P('h54,14 s54,24 e50,38 w52,50 p54,54 k48,72 a46,90 k2,62,70 a2,68,90')}};
+const PROPS={
+ mat:'<rect x="4" y="90" width="92" height="3" rx="1.5" fill="#1f7a45" opacity=".8"/>',
+ chair:`<g stroke="${S}" stroke-width="3" fill="none"><line x1="22" y1="40" x2="22" y2="90"/><line x1="22" y1="66" x2="40" y2="66"/><line x1="40" y1="66" x2="40" y2="90"/></g>`,
+ chairf:`<g stroke="${S}" stroke-width="3" fill="none"><line x1="84" y1="30" x2="84" y2="90"/><line x1="70" y1="60" x2="84" y2="60"/><line x1="70" y1="60" x2="70" y2="90"/></g>`,
+ chairf2:`<g stroke="${S}" stroke-width="3" fill="none"><line x1="90" y1="34" x2="90" y2="90"/><line x1="76" y1="62" x2="90" y2="62"/><line x1="76" y1="62" x2="76" y2="90"/></g>`,
+ wall:`<rect x="20" y="4" width="6" height="88" fill="${S}"/>`,
+ step:`<path d="M48 90 L52 78 H80 L84 90 Z" fill="${D}"/>`,
+ elip:`<rect x="18" y="86" width="60" height="5" rx="2" fill="${D}"/><line x1="66" y1="86" x2="64" y2="20" stroke="${D}" stroke-width="3"/><ellipse cx="44" cy="80" rx="14" ry="5" fill="none" stroke="#1f7a45" stroke-width="2.5"/>`,
+ anchor:`<rect x="94" y="10" width="4" height="80" fill="${S}"/>`,
+ anchorh:`<rect x="94" y="0" width="4" height="90" fill="${S}"/>`};
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function fig(id,t){
+ const d=A[id];if(!d)return'';const q={};for(const k in d.a)q[k]=lerp(d.a[k],d.b[k]||d.a[k],t);
+ const L=(pts,c,w)=>`<polyline points="${pts.map(k=>q[k].join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ const pr=d.pr||[];let o=pr.map(p=>PROPS[p]||'').join('');
+ o+=L(['s','e2','w2'],'#5b9bd5',5)+L(['p','k2','a2'],'#5b9bd5',5.5);
+ o+=L(['h','s','p'],D,6)+L(['p','k','a'],'#1f5d9e',6)+L(['s','e','w'],'#1f5d9e',5);
+ o+=`<circle cx="${q.h[0]}" cy="${q.h[1]}" r="7" fill="${D}"/>`;
+ if(pr.includes('bandk'))o+=`<line x1="${q.k[0]}" y1="${q.k[1]-4}" x2="${q.k2[0]}" y2="${q.k2[1]-4}" stroke="${R}" stroke-width="3"/>`;
+ if(pr.includes('ball'))o+=`<circle cx="${q.k[0]+1}" cy="${q.k[1]+4}" r="5" fill="${R}"/>`;
+ if(pr.includes('db'))o+=`<rect x="${q.w[0]-6}" y="${q.w[1]-2}" width="12" height="5" rx="2" fill="${R}"/>`;
+ if(pr.includes('dbc'))o+=`<rect x="${q.w[0]-3}" y="${q.w[1]-6}" width="6" height="12" rx="2" fill="${R}"/>`;
+ if(pr.includes('anchor'))o+=`<line x1="${q.w[0]}" y1="${q.w[1]}" x2="94" y2="32" stroke="${R}" stroke-width="3"/>`;
+ if(pr.includes('anchorh'))o+=`<line x1="${q.w[0]}" y1="${q.w[1]}" x2="94" y2="4" stroke="${R}" stroke-width="3"/>`;
+ return o;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now){
+ const t=reduce?1:(1-Math.cos(now/2600*2*Math.PI))/2;
+ document.querySelectorAll('section.on svg.anim').forEach(s=>s.innerHTML=fig(s.dataset.a,t));
+ if(!reduce)requestAnimationFrame(tick);
+}
+
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const warm={t:'Calentamiento (siempre)',x:[
+ ['Elíptica suave','5 min','Resistencia baja, espalda recta y talones apoyados. Debes poder hablar mientras pedaleas.','Cardio sin impacto','elip','elíptica técnica correcta'],
+ ['Círculos de cadera','10 por lado','De pie, manos en la cintura, círculos amplios y lentos.','Movilidad','hip','círculos de cadera movilidad'],
+ ['Puente de glúteo sin peso','10','Activa el glúteo antes de cargar las piernas.','Activación','bridge','puente de glúteo ejercicio'],
+ ['Media sentadilla con apoyo','10','Agarrado a la silla, baja solo hasta donde no moleste.','Activación','half','media sentadilla con apoyo mayores']]};
+const fases=[
+ {t:'Fase 1 · Semanas 1–4',sub:'Aprender la técnica. Debe quedarte "gasolina" al terminar.',x:[
+  ['Sentarse y levantarse de la silla','2 × 10','Brazos cruzados, baja en 3 segundos hasta rozar la silla y levántate empujando con los talones.','Cuádriceps y glúteo','chairs','sentadilla a silla ejercicio rodilla'],
+  ['Puente de glúteo','2 × 12','Tumbado boca arriba, rodillas dobladas. Sube la cadera apretando el culo, aguanta 2 segundos.','Glúteo e isquios','bridge','puente de glúteo ejercicio'],
+  ['Sentadilla en la pared (corta)','3 × 20–30 s','Espalda en la pared, baja solo un poco (rodillas a unos 45°) y aguanta. Fortalece sin mover la rodilla.','Cuádriceps','wall','sentadilla isométrica pared rodilla'],
+  ['Pasos laterales con minibanda','2 × 10 por lado','Banda encima de las rodillas, ligeramente agachado, pasos cortos sin juntar los pies.','Cadera','lat','pasos laterales con banda elástica'],
+  ['Elevación de pierna recta','2 × 10 por pierna','Tumbado, una rodilla doblada. Tensa el muslo de la pierna estirada y súbela hasta la altura de la otra rodilla. Fortalece el cuádriceps sin doblar la rodilla.','Cuádriceps','slr','elevación de pierna recta cuádriceps rodilla'],
+  ['Almeja','2 × 12 por lado','Tumbado de lado, rodillas dobladas y pies juntos. Abre la rodilla de arriba sin mover la cadera. Es el ejercicio estrella para que la rodilla no se vaya hacia dentro.','Glúteo medio','clam','ejercicio almeja clamshell glúteo medio'],
+  ['Elevación de talones','2 × 15','De pie, agarrado a la silla, sube de puntillas y baja despacio.','Gemelos','calf','elevación de talones de pie ejercicio'],
+  ['Pájaro-perro','2 × 8 por lado','A cuatro patas, estira brazo y pierna contrarios, aguanta 2 segundos.','Core','bird','bird dog ejercicio pájaro perro'],
+  ['Plancha de antebrazos','3 × 20 s','Con rodillas apoyadas si cuesta. Cuerpo recto, sin hundir la cintura.','Core','plank','plancha abdominal principiantes']]},
+ {t:'Fase 2 · Semanas 5–8',sub:'Añadimos peso y trabajo a una pierna. 3 series.',x:[
+  ['Sentadilla a la silla con mancuerna','3 × 10','Mancuerna sujeta al pecho. Toca la silla sin dejarte caer y sube. La rodilla apunta hacia el segundo dedo del pie, nunca hacia dentro.','Cuádriceps y glúteo','goblet','sentadilla goblet a caja'],
+  ['Subida al step','3 × 8 por pierna','Step bajo (15 cm). Sube con una pierna apoyando todo el pie y baja despacio. Vigila que la rodilla no se meta hacia dentro al subir.','Cuádriceps y glúteo','stepup','step up ejercicio subida al cajón'],
+  ['Peso muerto rumano con mancuernas','3 × 10','Rodillas un poco dobladas, lleva el culo atrás bajando las pesas por los muslos, espalda recta.','Isquios y glúteo','rdl','peso muerto rumano mancuernas técnica'],
+  ['Puente de glúteo a una pierna','3 × 8 por lado','Como el puente, con una pierna estirada en el aire.','Glúteo','bridge1','puente de glúteo a una pierna'],
+  ['Almeja con minibanda','3 × 12 por lado','Igual que la almeja, con la banda encima de las rodillas.','Glúteo medio','clamb','almeja con banda elástica'],
+  ['Apretar un cojín entre las rodillas (suave)','2 × 10 de 5 s','Tumbado, rodillas dobladas, aprieta un cojín blando al 30–40 % de tu fuerza. Solo si no molesta en la parte interna de la rodilla; si molesta, sáltalo.','Aductores, poca carga','squeeze','isometrico aductores cojín rodillas'],
+  ['Paseo del monstruo con minibanda','3 × 12 pasos','Pasos en diagonal hacia delante y atrás, rodillas hacia fuera.','Cadera','monster','monster walk banda elástica'],
+  ['Elevación de talones a una pierna','3 × 12','Con apoyo en la silla.','Gemelos','calf1','elevación de talones a una pierna'],
+  ['Press Pallof con banda','3 × 10 por lado','Banda atada a una puerta a tu lado. Empuja las manos al frente sin dejar que te gire. Clave para el swing.','Core antirrotación','pallof','press pallof banda elástica'],
+  ['Plancha lateral','3 × 20 s por lado','Con rodillas apoyadas si cuesta.','Core','side','plancha lateral principiantes']]},
+ {t:'Fase 3 · Semanas 9–12',sub:'Fuerza útil para el golf: estabilidad y rotación.',x:[
+  ['Sentadilla con mancuerna (sin silla)','3 × 10','Más peso que en la fase 2. Baja hasta donde no moleste.','Cuádriceps y glúteo','squat','sentadilla goblet mancuerna técnica'],
+  ['Zancada hacia atrás con apoyo','3 × 8 por pierna','Da un paso atrás y baja la rodilla de atrás. Es la zancada más amable con la rodilla de delante. Si notas tirón en la parte interna, acorta el paso.','Piernas completas','lunge','zancada hacia atrás con apoyo'],
+  ['Bajada lenta del step','3 × 8 por pierna','De pie en el step, baja una pierna al suelo en 4 segundos controlando la rodilla de arriba.','Cuádriceps (tendón)','down','step down excéntrico rodilla'],
+  ['Peso muerto rumano a una pierna','3 × 8 por lado','Con una mano en la silla. Inclina el cuerpo y estira la pierna de atrás.','Isquios y equilibrio','rdl1','peso muerto a una pierna con apoyo'],
+  ['Leñador con banda','3 × 10 por lado','Banda alta en la puerta, tira en diagonal hacia la cadera contraria girando el tronco, como un swing. Deja que el talón de atrás gire: así la rodilla no se retuerce.','Rotación de golf','chop','leñador con banda elástica golf'],
+  ['Puente de glúteo con minibanda','3 × 12','Banda en las rodillas, empuja hacia fuera al subir.','Glúteo y cadera','bridgeb','puente de glúteo con banda en rodillas'],
+  ['Plancha con toque de hombro','3 × 8 por lado','En plancha alta, toca un hombro con la mano contraria sin mover la cadera.','Core','tap','plancha toque de hombro']]}];
+let cur=0;
+const exHTML=x=>`<div class="ex"><svg class="anim" viewBox="0 0 100 100" data-a="${x[4]}" role="img" aria-label="Animación: ${x[0]}"></svg><div><div class="h"><h3>${x[0]}</h3><span class="dose">${x[1]}</span></div><p><span class="tag">${x[3]}</span><span class="tip">${x[2]}</span></p><a class="vid" href="${yt(x[5])}" target="_blank" rel="noopener">▶ Ver vídeos en YouTube</a></div></div>`;
+function renderRut(){
+ $('fases').innerHTML=fases.map((f,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${f.t.split(' · ')[0]}</button>`).join('');
+ const f=fases[cur];
+ $('exs').innerHTML=`<p class="lead"><b>${f.t}.</b> ${f.sub} Descansa 60–90 s entre series.</p><h3 style="margin:6px 0 8px">${warm.t}</h3>${warm.x.map(exHTML).join('')}<h3 style="margin:18px 0 8px">Ejercicios</h3>${f.x.map(exHTML).join('')}`;
+ if(reduce)tick(0);
+}
+$('fases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderRut()});
+
+$('week').innerHTML=[['L','Fuerza','f'],['M','Elíptica + electro',''],['X','Golf','g'],['J','Fuerza','f'],['V','Elíptica + electro',''],['S','Golf','g'],['D','Descanso','']]
+ .map(d=>`<div class="day ${d[2]}"><b>${d[0]}</b>${d[1]}</div>`).join('');
+
+function renderCard(){
+ $('holes').innerHTML=Array.from({length:24},(_,i)=>`<button class="hole ${i<st.done?'on':''}" data-h="${i+1}" aria-label="Sesión ${i+1}">${i+1}</button>`).join('');
+ $('count').textContent=`${st.done} de 24 hoyos`;
+ const p=st.done<8?0:st.done<16?1:2;
+ ['p1','p2','p3'].forEach((id,i)=>$(id).classList.toggle('cur',i===p));
+ $('phase').textContent=st.done>=24?'¡Recorrido completo!':`Toca: ${fases[p].t.split(' · ')[0]}`;
+}
+$('holes').addEventListener('click',e=>{const b=e.target.closest('.hole');if(!b)return;const h=+b.dataset.h;st.done=h===st.done?h-1:h;save();renderCard()});
+$('mark').addEventListener('click',()=>{if(st.done<24){st.done++;save();renderCard();cur=st.done<=8?0:st.done<=16?1:2;renderRut()}});
+$('undo').addEventListener('click',()=>{if(st.done>0){st.done--;save();renderCard()}});
+
+const show=s=>{document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));if(reduce)tick(0)};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.s);history.replaceState(null,'','#'+b.dataset.s)});
+const fromHash=()=>{const h=location.hash.slice(1);if(['material','rutina','semana','electro','seguridad'].includes(h))show(h)};
+window.addEventListener('hashchange',fromHash);
+
+cur=st.done<8?0:st.done<16?1:2;
+renderMat();renderRut();renderCard();fromHash();
+requestAnimationFrame(tick);
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
